@@ -177,7 +177,7 @@
       font-weight: 600;
     }
 
-    .btn-buy {
+    .btn-order-info {
       margin-top: 4px;
       width: 100%;
       padding: 9px;
@@ -186,11 +186,12 @@
       border: none;
       border-radius: 6px;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       cursor: pointer;
+      text-transform: lowercase;
     }
 
-    .btn-buy:active {
+    .btn-order-info:active {
       opacity: 0.85;
     }
 
@@ -199,7 +200,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.88);
+      background: rgba(0, 0, 0, 0.9);
       z-index: 200;
       overflow-y: auto;
       padding: 16px;
@@ -210,7 +211,7 @@
       border: 1px solid var(--border-dark);
       border-radius: 12px;
       max-width: 480px;
-      margin: 20px auto;
+      margin: 16px auto;
       padding: 18px;
     }
 
@@ -224,7 +225,7 @@
     }
 
     .modal-header h3 {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       color: var(--accent-yellow);
     }
 
@@ -247,7 +248,8 @@
       margin-bottom: 5px;
     }
 
-    .form-group input, .form-group textarea {
+    .form-group input,
+    .form-group select {
       width: 100%;
       padding: 10px;
       background: #000000;
@@ -258,8 +260,26 @@
       outline: none;
     }
 
-    .form-group input:focus, .form-group textarea:focus {
+    .form-group input:focus,
+    .form-group select:focus {
       border-color: var(--accent-yellow);
+    }
+
+    .row-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .cod-only-box {
+      background: #07170d;
+      border: 1px solid var(--success);
+      color: var(--success);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 14px;
     }
 
     .btn-primary {
@@ -326,18 +346,48 @@
       line-height: 1.4;
     }
 
-    .order-card {
+    /* Clickable Consumer Name Card in Admin */
+    .consumer-row-card {
       background: #000000;
       border: 1px solid var(--border-dark);
       border-radius: 8px;
       padding: 12px;
       margin-bottom: 10px;
-      font-size: 0.85rem;
-      line-height: 1.5;
     }
 
-    .order-card strong {
+    .consumer-name-btn {
+      width: 100%;
+      background: none;
+      border: none;
       color: var(--accent-yellow);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2px 0;
+    }
+
+    .consumer-sub {
+      font-size: 0.8rem;
+      color: var(--text-gray);
+      margin-top: 4px;
+    }
+
+    .consumer-expanded-box {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #2a2a2a;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: var(--text-white);
+    }
+
+    .consumer-expanded-box.open {
+      display: block;
     }
   </style>
 </head>
@@ -346,7 +396,7 @@
   <!-- Header -->
   <header>
     <div class="logo" id="storeLogo">Trend<span>Vault</span></div>
-    <div class="badge-cod">Cash on Delivery</div>
+    <div class="badge-cod">Only Cash on Delivery</div>
   </header>
 
   <!-- Search -->
@@ -364,31 +414,83 @@
   <div class="modal" id="orderModal">
     <div class="modal-content">
       <div class="modal-header">
-        <h3>Place Order (COD)</h3>
+        <h3>Consumer Details</h3>
         <button class="close-btn" onclick="closeModal('orderModal')">&times;</button>
       </div>
       <div id="selectedProductSummary" style="margin-bottom:12px; padding:10px; background:#000; border:1px solid #222; border-radius:8px; font-size:0.88rem;"></div>
+
       <form id="orderForm" onsubmit="submitOrder(event)">
         <div class="form-group">
-          <label>Full Name *</label>
-          <input type="text" id="custName" required placeholder="നിങ്ങളുടെ പേര്">
+          <label>Name *</label>
+          <input type="text" id="custName" required placeholder="Enter full name">
         </div>
+
         <div class="form-group">
           <label>Phone Number *</label>
-          <input type="tel" id="custPhone" required placeholder="10-digit mobile number">
+          <input type="tel" id="custPhone" required placeholder="10-digit phone number">
         </div>
+
         <div class="form-group">
-          <label>Full Address (House Name, Place, District) *</label>
-          <textarea id="custAddress" rows="3" required placeholder="വീട്ടുപേര്, സ്ഥലം, ജില്ല"></textarea>
+          <label>House no./ Building Name *</label>
+          <input type="text" id="custHouse" required placeholder="House no. / Building name">
         </div>
+
+        <div class="form-group">
+          <label>Road Name / Area / Colony *</label>
+          <input type="text" id="custArea" required placeholder="Road name / Area / Colony">
+        </div>
+
         <div class="form-group">
           <label>Pincode *</label>
           <input type="text" id="custPincode" required placeholder="6-digit pincode">
         </div>
-        <div class="form-group">
-          <label>Payment Method</label>
-          <input type="text" value="Cash on Delivery (COD)" readonly style="color: var(--success); font-weight: 600;">
+
+        <div class="row-2col">
+          <div class="form-group">
+            <label>District *</label>
+            <input type="text" id="custDistrict" required placeholder="District">
+          </div>
+
+          <div class="form-group">
+            <label>State *</label>
+            <select id="custState" required>
+              <option value="" disabled selected>Choose State</option>
+              <option value="Andhra Pradesh">Andhra Pradesh</option>
+              <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+              <option value="Assam">Assam</option>
+              <option value="Bihar">Bihar</option>
+              <option value="Chhattisgarh">Chhattisgarh</option>
+              <option value="Goa">Goa</option>
+              <option value="Gujarat">Gujarat</option>
+              <option value="Haryana">Haryana</option>
+              <option value="Himachal Pradesh">Himachal Pradesh</option>
+              <option value="Jharkhand">Jharkhand</option>
+              <option value="Karnataka">Karnataka</option>
+              <option value="Kerala">Kerala</option>
+              <option value="Madhya Pradesh">Madhya Pradesh</option>
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="Manipur">Manipur</option>
+              <option value="Meghalaya">Meghalaya</option>
+              <option value="Mizoram">Mizoram</option>
+              <option value="Nagaland">Nagaland</option>
+              <option value="Odisha">Odisha</option>
+              <option value="Punjab">Punjab</option>
+              <option value="Rajasthan">Rajasthan</option>
+              <option value="Sikkim">Sikkim</option>
+              <option value="Tamil Nadu">Tamil Nadu</option>
+              <option value="Telangana">Telangana</option>
+              <option value="Tripura">Tripura</option>
+              <option value="Uttar Pradesh">Uttar Pradesh</option>
+              <option value="Uttarakhand">Uttarakhand</option>
+              <option value="West Bengal">West Bengal</option>
+            </select>
+          </div>
         </div>
+
+        <div class="cod-only-box">
+          ✓ Only Cash on Delivery Available
+        </div>
+
         <button type="submit" class="btn-primary" id="orderSubmitBtn">Confirm Order</button>
       </form>
     </div>
@@ -403,9 +505,9 @@
       </div>
 
       <div class="admin-tabs">
-        <button class="tab-btn active" id="tabAddBtn" onclick="switchAdminTab('add')">+ Add Product</button>
-        <button class="tab-btn" id="tabManageBtn" onclick="switchAdminTab('manage')">Products (<span id="prodCount">0</span>)</button>
-        <button class="tab-btn" id="tabOrdersBtn" onclick="switchAdminTab('orders')">Orders (<span id="orderCount">0</span>)</button>
+        <button class="tab-btn active" id="tabAddBtn" onclick="switchAdminTab('add')">+ Add</button>
+        <button class="tab-btn" id="tabManageBtn" onclick="switchAdminTab('manage')">Items (<span id="prodCount">0</span>)</button>
+        <button class="tab-btn" id="tabOrdersBtn" onclick="switchAdminTab('orders')">Consumers (<span id="orderCount">0</span>)</button>
       </div>
 
       <!-- Tab 1: Add Product -->
@@ -413,7 +515,7 @@
         <form id="addProductForm" onsubmit="addProduct(event)">
           <div class="form-group">
             <label>Product Name *</label>
-            <input type="text" id="prodName" required placeholder="ഉദാ: Smart Watch Ultra">
+            <input type="text" id="prodName" required placeholder="Product name">
           </div>
           <div class="form-group">
             <label>Offer Price (₹) *</label>
@@ -424,7 +526,7 @@
             <input type="number" id="prodMrp" placeholder="999">
           </div>
           <div class="form-group">
-            <label>Select Photo from Gallery (അല്ലെങ്കിൽ താഴെ ലിങ്ക് നൽകുക)</label>
+            <label>Select Photo from Gallery</label>
             <input type="file" id="prodFile" accept="image/*" onchange="handleImageFile(event)">
           </div>
           <div class="form-group">
@@ -440,15 +542,18 @@
         <div id="adminProductList"></div>
       </div>
 
-      <!-- Tab 3: Customer Orders -->
+      <!-- Tab 3: Consumer Details (Click Consumer Name to View Full Info) -->
       <div id="adminTabOrders" style="display:none;">
+        <p style="font-size:0.78rem; color:#9e9e9e; margin-bottom:10px;">
+          കസ്റ്റമറുടെ പേരിൽ ക്ലിക്ക് ചെയ്താൽ മുഴുവൻ വിവരങ്ങളും കാണാം:
+        </p>
         <div id="adminOrderList"></div>
       </div>
     </div>
   </div>
 
   <script>
-    // Your Firebase Configuration
+    // Firebase Configuration
     const firebaseConfig = {
       apiKey: "AIzaSyC-y1HH8w4TxBHIAS3QdP7fnCWZPAYfhGY",
       authDomain: "trendvault-fe4c2.firebaseapp.com",
@@ -468,6 +573,7 @@
     let allOrders = [];
     let selectedProduct = null;
     let uploadedBase64Image = "";
+    let expandedOrderId = null;
 
     // 3-Click Logo Trigger for Admin Panel
     let logoClickCount = 0;
@@ -501,7 +607,7 @@
       document.getElementById("tabOrdersBtn").classList.toggle("active", tab === "orders");
     }
 
-    // Listen to Products from Firebase Realtime Database (Live Global Sync)
+    // Listen to Products from Firebase
     db.ref("products").on("value", (snapshot) => {
       const data = snapshot.val();
       allProducts = [];
@@ -517,7 +623,7 @@
       document.getElementById("statusMsg").innerText = "Database error: " + error.message;
     });
 
-    // Listen to Orders from Firebase Realtime Database
+    // Listen to Consumer Orders from Firebase
     db.ref("orders").on("value", (snapshot) => {
       const data = snapshot.val();
       allOrders = [];
@@ -565,7 +671,7 @@
               ${mrpHtml}
               ${discountHtml}
             </div>
-            <button class="btn-buy" onclick="openOrderModal('${p.id}')">Buy Now</button>
+            <button class="btn-order-info" onclick="openOrderModal('${p.id}')">order to your information</button>
           </div>
         `;
         grid.appendChild(card);
@@ -578,7 +684,7 @@
       renderProducts(filtered);
     }
 
-    // Compress Gallery Image to Base64 so it saves cleanly in Firebase Realtime DB
+    // Compress Gallery Image to Base64
     function handleImageFile(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -625,7 +731,7 @@
         image: finalImage,
         createdAt: Date.now()
       }).then(() => {
-        alert("Product added! ഇനി എല്ലാ ഫോണുകളിലും ഇത് കാണാം.");
+        alert("Product added!");
         document.getElementById("addProductForm").reset();
         uploadedBase64Image = "";
         btn.disabled = false;
@@ -665,13 +771,13 @@
       }
     }
 
-    // Customer Order Flow
+    // Customer Order Modal
     function openOrderModal(prodId) {
       selectedProduct = allProducts.find(p => p.id === prodId);
       if (!selectedProduct) return;
       document.getElementById("selectedProductSummary").innerHTML = `
         <strong>Product:</strong> ${selectedProduct.name}<br>
-        <strong>Price:</strong> ₹${selectedProduct.price} (Cash on Delivery)
+        <strong>Price:</strong> ₹${selectedProduct.price} (Only Cash on Delivery)
       `;
       document.getElementById("orderModal").style.display = "block";
     }
@@ -681,21 +787,24 @@
       if (!selectedProduct) return;
       const btn = document.getElementById("orderSubmitBtn");
       btn.disabled = true;
-      btn.innerText = "Placing Order...";
+      btn.innerText = "Confirming...";
 
       const orderData = {
         productName: selectedProduct.name,
         productPrice: selectedProduct.price,
-        customerName: document.getElementById("custName").value.trim(),
-        phone: document.getElementById("custPhone").value.trim(),
-        address: document.getElementById("custAddress").value.trim(),
+        consumerName: document.getElementById("custName").value.trim(),
+        phoneNumber: document.getElementById("custPhone").value.trim(),
+        houseBuilding: document.getElementById("custHouse").value.trim(),
+        roadArea: document.getElementById("custArea").value.trim(),
         pincode: document.getElementById("custPincode").value.trim(),
-        payment: "Cash on Delivery",
+        district: document.getElementById("custDistrict").value.trim(),
+        state: document.getElementById("custState").value,
+        payment: "Only Cash on Delivery",
         date: new Date().toLocaleString()
       };
 
       db.ref("orders").push(orderData).then(() => {
-        alert("Order Placed Successfully! നന്ദി.");
+        alert("Order Confirmed! Only Cash on Delivery.");
         document.getElementById("orderForm").reset();
         closeModal("orderModal");
         btn.disabled = false;
@@ -707,33 +816,57 @@
       });
     }
 
+    function toggleConsumerDetails(orderId) {
+      expandedOrderId = (expandedOrderId === orderId) ? null : orderId;
+      renderAdminOrders();
+    }
+
     function renderAdminOrders() {
       document.getElementById("orderCount").innerText = allOrders.length;
       const container = document.getElementById("adminOrderList");
       container.innerHTML = "";
+
       if (allOrders.length === 0) {
-        container.innerHTML = "<p style='color:#9e9e9e; font-size:0.85rem;'>No orders yet.</p>";
+        container.innerHTML = "<p style='color:#9e9e9e; font-size:0.85rem;'>No consumer orders yet.</p>";
         return;
       }
+
       allOrders.forEach((o) => {
-        const div = document.createElement("div");
-        div.className = "order-card";
-        div.innerHTML = `
-          <div><strong>Product:</strong> ${o.productName} (₹${o.productPrice})</div>
-          <div><strong>Name:</strong> ${o.customerName}</div>
-          <div><strong>Phone:</strong> <a href="tel:${o.phone}" style="color:#00c853;">${o.phone}</a></div>
-          <div><strong>Address:</strong> ${o.address} - ${o.pincode}</div>
-          <div style="color:#9e9e9e; font-size:0.78rem; margin-top:4px;">${o.date || ""}</div>
-          <div style="margin-top:8px;">
-            <button class="btn-danger" onclick="deleteOrder('${o.id}')">Remove Order</button>
+        const isOpen = (expandedOrderId === o.id);
+        const card = document.createElement("div");
+        card.className = "consumer-row-card";
+        card.innerHTML = `
+          <button type="button" class="consumer-name-btn" onclick="toggleConsumerDetails('${o.id}')">
+            <span>👤 ${o.consumerName || "Consumer"}</span>
+            <span style="font-size:0.78rem; color:#9e9e9e;">${isOpen ? "▲ Hide" : "▼ View"}</span>
+          </button>
+          <div class="consumer-sub">Phone: ${o.phoneNumber || ""} • ${o.district || ""}, ${o.state || ""}</div>
+
+          <div class="consumer-expanded-box ${isOpen ? "open" : ""}">
+            <div><strong>Consumer Name:</strong> ${o.consumerName || "-"}</div>
+            <div><strong>Phone Number:</strong> <a href="tel:${o.phoneNumber || ""}" style="color:#00c853;">${o.phoneNumber || "-"}</a></div>
+            <div><strong>House / Building:</strong> ${o.houseBuilding || "-"}</div>
+            <div><strong>Road / Area / Colony:</strong> ${o.roadArea || "-"}</div>
+            <div><strong>Pincode:</strong> ${o.pincode || "-"}</div>
+            <div><strong>District:</strong> ${o.district || "-"}</div>
+            <div><strong>State:</strong> ${o.state || "-"}</div>
+            <div style="margin-top:6px; padding-top:6px; border-top:1px solid #1e1e1e;">
+              <strong>Product:</strong> ${o.productName || "-"} (₹${o.productPrice || "-"})
+            </div>
+            <div><strong>Payment:</strong> <span style="color:#00c853;">Only Cash on Delivery</span></div>
+            <div style="color:#9e9e9e; font-size:0.76rem; margin-top:4px;">${o.date || ""}</div>
+            <div style="margin-top:8px;">
+              <button type="button" class="btn-danger" onclick="deleteOrder('${o.id}')">Remove Order</button>
+            </div>
           </div>
         `;
-        container.appendChild(div);
+        container.appendChild(card);
       });
     }
 
     function deleteOrder(id) {
       if (confirm("ഈ ഓർഡർ ലിസ്റ്റിൽ നിന്ന് മാറ്റണോ?")) {
+        if (expandedOrderId === id) expandedOrderId = null;
         db.ref("orders/" + id).remove();
       }
     }
