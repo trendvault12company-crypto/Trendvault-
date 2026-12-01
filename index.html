@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrendVault - Online Store</title>
+  <!-- Firebase SDK (Compat version for direct HTML use) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <style>
+    :root {
+      --bg-black: #000000;
+      --card-black: #0a0a0a;
+      --border-dark: #222222;
+      --text-white: #ffffff;
+      --text-gray: #9e9e9e;
+      --accent-yellow: #ffe500;
+      --danger: #ff3b30;
+      --success: #00c853;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: var(--text-white);
+      padding-bottom: 40px;
+      user-select: none;
+    }
+
+    /* Header */
+    header {
+      background-color: var(--bg-black);
+      border-bottom: 1px solid var(--border-dark);
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      font-style: italic;
+      color: var(--text-white);
+      letter-spacing: 0.5px;
+      cursor: pointer;
+    }
+
+    .logo span {
+      color: var(--accent-yellow);
+    }
+
+    .badge-cod {
+      font-size: 0.72rem;
+      background: #141414;
+      border: 1px solid var(--border-dark);
+      color: var(--accent-yellow);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    /* Search Bar */
+    .search-box {
+      padding: 10px 14px;
+      background: var(--bg-black);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-dark);
+      background: var(--card-black);
+      color: var(--text-white);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent-yellow);
+    }
+
+    /* Status / Loader */
+    #statusMsg {
+      text-align: center;
+      padding: 30px 16px;
+      color: var(--text-gray);
+      font-size: 0.95rem;
+    }
+
+    /* 2-Column Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding: 12px;
+    }
+
+    .product-card {
+      background-color: var(--card-black);
+      border: 1px solid var(--border-dark);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-img-wrap {
+      width: 100%;
+      height: 165px;
+      background: #111111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .product-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-white);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.3;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .price {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-white);
+    }
+
+    .mrp {
+      font-size: 0.78rem;
+      color: var(--text-gray);
+      text-decoration: line-through;
+    }
+
+    .discount {
+      font-size: 0.75rem;
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .btn-buy {
+      margin-top: 4px;
+      width: 100%;
+      padding: 9px;
+      background-color: var(--accent-yellow);
+      color: #000000;
+      border: none;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-buy:active {
+      opacity: 0.85;
+    }
+
+    /* Modals */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      z-index: 200;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .modal-content {
+      background: var(--card-black);
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      max-width: 480px;
+      margin: 20px auto;
+      padding: 18px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-dark);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.1rem;
+      color: var(--accent-yellow);
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--text-gray);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-gray);
+      margin-bottom: 5px;
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 10px;
+      background: #000000;
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      color: var(--text-white);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: var(--accent-yellow);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 12px;
+      background: var(--accent-yellow);
+      color: #000000;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Admin Tabs */
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 9px;
+      background: #000000;
+      border: 1px solid var(--border-dark);
+      color: var(--text-gray);
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      border-color: var(--accent-yellow);
+      color: var(--accent-yellow);
+    }
+
+    .admin-item {
+      background: #000000;
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .admin-item-info {
+      font-size: 0.85rem;
+      line-height: 1.4;
+    }
+
+    .order-card {
+      background: #000000;
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .order-card strong {
+      color: var(--accent-yellow);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo" id="storeLogo">Trend<span>Vault</span></div>
+    <div class="badge-cod">Cash on Delivery</div>
+  </header>
+
+  <!-- Search -->
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search products..." oninput="filterProducts()">
+  </div>
+
+  <!-- Status / Loading -->
+  <div id="statusMsg">Loading products...</div>
+
+  <!-- Product Grid -->
+  <div class="product-grid" id="productGrid"></div>
+
+  <!-- Customer Order Modal -->
+  <div class="modal" id="orderModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Place Order (COD)</h3>
+        <button class="close-btn" onclick="closeModal('orderModal')">&times;</button>
+      </div>
+      <div id="selectedProductSummary" style="margin-bottom:12px; padding:10px; background:#000; border:1px solid #222; border-radius:8px; font-size:0.88rem;"></div>
+      <form id="orderForm" onsubmit="submitOrder(event)">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="custName" required placeholder="നിങ്ങളുടെ പേര്">
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="custPhone" required placeholder="10-digit mobile number">
+        </div>
+        <div class="form-group">
+          <label>Full Address (House Name, Place, District) *</label>
+          <textarea id="custAddress" rows="3" required placeholder="വീട്ടുപേര്, സ്ഥലം, ജില്ല"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Pincode *</label>
+          <input type="text" id="custPincode" required placeholder="6-digit pincode">
+        </div>
+        <div class="form-group">
+          <label>Payment Method</label>
+          <input type="text" value="Cash on Delivery (COD)" readonly style="color: var(--success); font-weight: 600;">
+        </div>
+        <button type="submit" class="btn-primary" id="orderSubmitBtn">Confirm Order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modal -->
+  <div class="modal" id="adminModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Admin Panel</h3>
+        <button class="close-btn" onclick="closeModal('adminModal')">&times;</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="tab-btn active" id="tabAddBtn" onclick="switchAdminTab('add')">+ Add Product</button>
+        <button class="tab-btn" id="tabManageBtn" onclick="switchAdminTab('manage')">Products (<span id="prodCount">0</span>)</button>
+        <button class="tab-btn" id="tabOrdersBtn" onclick="switchAdminTab('orders')">Orders (<span id="orderCount">0</span>)</button>
+      </div>
+
+      <!-- Tab 1: Add Product -->
+      <div id="adminTabAdd">
+        <form id="addProductForm" onsubmit="addProduct(event)">
+          <div class="form-group">
+            <label>Product Name *</label>
+            <input type="text" id="prodName" required placeholder="ഉദാ: Smart Watch Ultra">
+          </div>
+          <div class="form-group">
+            <label>Offer Price (₹) *</label>
+            <input type="number" id="prodPrice" required placeholder="499">
+          </div>
+          <div class="form-group">
+            <label>Original MRP (₹) (Optional)</label>
+            <input type="number" id="prodMrp" placeholder="999">
+          </div>
+          <div class="form-group">
+            <label>Select Photo from Gallery (അല്ലെങ്കിൽ താഴെ ലിങ്ക് നൽകുക)</label>
+            <input type="file" id="prodFile" accept="image/*" onchange="handleImageFile(event)">
+          </div>
+          <div class="form-group">
+            <label>Or Paste Image URL</label>
+            <input type="url" id="prodImgUrl" placeholder="https://...">
+          </div>
+          <button type="submit" class="btn-primary" id="addProdBtn">Publish to Store</button>
+        </form>
+      </div>
+
+      <!-- Tab 2: Manage Products -->
+      <div id="adminTabManage" style="display:none;">
+        <div id="adminProductList"></div>
+      </div>
+
+      <!-- Tab 3: Customer Orders -->
+      <div id="adminTabOrders" style="display:none;">
+        <div id="adminOrderList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Your Firebase Configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyC-y1HH8w4TxBHIAS3QdP7fnCWZPAYfhGY",
+      authDomain: "trendvault-fe4c2.firebaseapp.com",
+      databaseURL: "https://trendvault-fe4c2-default-rtdb.firebaseio.com",
+      projectId: "trendvault-fe4c2",
+      storageBucket: "trendvault-fe4c2.firebasestorage.app",
+      messagingSenderId: "605975279491",
+      appId: "1:605975279491:web:dbe8cd3d28aeb2bc17e8b6",
+      measurementId: "G-ZFRLR3EYDX"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    let allProducts = [];
+    let allOrders = [];
+    let selectedProduct = null;
+    let uploadedBase64Image = "";
+
+    // 3-Click Logo Trigger for Admin Panel
+    let logoClickCount = 0;
+    let logoClickTimer = null;
+    document.getElementById("storeLogo").addEventListener("click", () => {
+      logoClickCount++;
+      clearTimeout(logoClickTimer);
+      logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 1200);
+      if (logoClickCount === 3) {
+        logoClickCount = 0;
+        const pass = prompt("Enter Admin Password:");
+        if (pass === "12345m") {
+          document.getElementById("adminModal").style.display = "block";
+        } else if (pass !== null) {
+          alert("Wrong password!");
+        }
+      }
+    });
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    function switchAdminTab(tab) {
+      document.getElementById("adminTabAdd").style.display = tab === "add" ? "block" : "none";
+      document.getElementById("adminTabManage").style.display = tab === "manage" ? "block" : "none";
+      document.getElementById("adminTabOrders").style.display = tab === "orders" ? "block" : "none";
+
+      document.getElementById("tabAddBtn").classList.toggle("active", tab === "add");
+      document.getElementById("tabManageBtn").classList.toggle("active", tab === "manage");
+      document.getElementById("tabOrdersBtn").classList.toggle("active", tab === "orders");
+    }
+
+    // Listen to Products from Firebase Realtime Database (Live Global Sync)
+    db.ref("products").on("value", (snapshot) => {
+      const data = snapshot.val();
+      allProducts = [];
+      if (data) {
+        Object.keys(data).forEach((key) => {
+          allProducts.push({ id: key, ...data[key] });
+        });
+        allProducts.reverse();
+      }
+      renderProducts(allProducts);
+      renderAdminProducts();
+    }, (error) => {
+      document.getElementById("statusMsg").innerText = "Database error: " + error.message;
+    });
+
+    // Listen to Orders from Firebase Realtime Database
+    db.ref("orders").on("value", (snapshot) => {
+      const data = snapshot.val();
+      allOrders = [];
+      if (data) {
+        Object.keys(data).forEach((key) => {
+          allOrders.push({ id: key, ...data[key] });
+        });
+        allOrders.reverse();
+      }
+      renderAdminOrders();
+    });
+
+    function renderProducts(list) {
+      const grid = document.getElementById("productGrid");
+      const status = document.getElementById("statusMsg");
+      grid.innerHTML = "";
+
+      if (list.length === 0) {
+        status.style.display = "block";
+        status.innerText = "No products available yet.";
+        return;
+      }
+      status.style.display = "none";
+
+      list.forEach((p) => {
+        const imgSrc = p.image || "https://via.placeholder.com/300x300/111111/ffe500?text=TrendVault";
+        let discountHtml = "";
+        let mrpHtml = "";
+        if (p.mrp && Number(p.mrp) > Number(p.price)) {
+          const off = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+          mrpHtml = `<span class="mrp">₹${p.mrp}</span>`;
+          discountHtml = `<span class="discount">${off}% off</span>`;
+        }
+
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML = `
+          <div class="product-img-wrap">
+            <img src="${imgSrc}" alt="${p.name}">
+          </div>
+          <div class="product-info">
+            <div class="product-title">${p.name}</div>
+            <div class="price-row">
+              <span class="price">₹${p.price}</span>
+              ${mrpHtml}
+              ${discountHtml}
+            </div>
+            <button class="btn-buy" onclick="openOrderModal('${p.id}')">Buy Now</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterProducts() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const filtered = allProducts.filter(p => p.name.toLowerCase().includes(q));
+      renderProducts(filtered);
+    }
+
+    // Compress Gallery Image to Base64 so it saves cleanly in Firebase Realtime DB
+    function handleImageFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const maxDim = 600;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          uploadedBase64Image = canvas.toDataURL("image/jpeg", 0.72);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Add Product to Firebase
+    function addProduct(e) {
+      e.preventDefault();
+      const btn = document.getElementById("addProdBtn");
+      btn.disabled = true;
+      btn.innerText = "Publishing...";
+
+      const name = document.getElementById("prodName").value.trim();
+      const price = Number(document.getElementById("prodPrice").value);
+      const mrp = Number(document.getElementById("prodMrp").value) || 0;
+      const urlInput = document.getElementById("prodImgUrl").value.trim();
+      const finalImage = uploadedBase64Image || urlInput || "https://via.placeholder.com/300x300/111111/ffe500?text=TrendVault";
+
+      db.ref("products").push({
+        name,
+        price,
+        mrp,
+        image: finalImage,
+        createdAt: Date.now()
+      }).then(() => {
+        alert("Product added! ഇനി എല്ലാ ഫോണുകളിലും ഇത് കാണാം.");
+        document.getElementById("addProductForm").reset();
+        uploadedBase64Image = "";
+        btn.disabled = false;
+        btn.innerText = "Publish to Store";
+      }).catch((err) => {
+        alert("Error: " + err.message);
+        btn.disabled = false;
+        btn.innerText = "Publish to Store";
+      });
+    }
+
+    function renderAdminProducts() {
+      document.getElementById("prodCount").innerText = allProducts.length;
+      const container = document.getElementById("adminProductList");
+      container.innerHTML = "";
+      if (allProducts.length === 0) {
+        container.innerHTML = "<p style='color:#9e9e9e; font-size:0.85rem;'>No products added.</p>";
+        return;
+      }
+      allProducts.forEach((p) => {
+        const div = document.createElement("div");
+        div.className = "admin-item";
+        div.innerHTML = `
+          <div class="admin-item-info">
+            <strong>${p.name}</strong><br>
+            Price: ₹${p.price}
+          </div>
+          <button class="btn-danger" onclick="deleteProduct('${p.id}')">Delete</button>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function deleteProduct(id) {
+      if (confirm("ഈ പ്രൊഡക്ട് ഡിലീറ്റ് ചെയ്യണോ?")) {
+        db.ref("products/" + id).remove();
+      }
+    }
+
+    // Customer Order Flow
+    function openOrderModal(prodId) {
+      selectedProduct = allProducts.find(p => p.id === prodId);
+      if (!selectedProduct) return;
+      document.getElementById("selectedProductSummary").innerHTML = `
+        <strong>Product:</strong> ${selectedProduct.name}<br>
+        <strong>Price:</strong> ₹${selectedProduct.price} (Cash on Delivery)
+      `;
+      document.getElementById("orderModal").style.display = "block";
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      if (!selectedProduct) return;
+      const btn = document.getElementById("orderSubmitBtn");
+      btn.disabled = true;
+      btn.innerText = "Placing Order...";
+
+      const orderData = {
+        productName: selectedProduct.name,
+        productPrice: selectedProduct.price,
+        customerName: document.getElementById("custName").value.trim(),
+        phone: document.getElementById("custPhone").value.trim(),
+        address: document.getElementById("custAddress").value.trim(),
+        pincode: document.getElementById("custPincode").value.trim(),
+        payment: "Cash on Delivery",
+        date: new Date().toLocaleString()
+      };
+
+      db.ref("orders").push(orderData).then(() => {
+        alert("Order Placed Successfully! നന്ദി.");
+        document.getElementById("orderForm").reset();
+        closeModal("orderModal");
+        btn.disabled = false;
+        btn.innerText = "Confirm Order";
+      }).catch((err) => {
+        alert("Order failed: " + err.message);
+        btn.disabled = false;
+        btn.innerText = "Confirm Order";
+      });
+    }
+
+    function renderAdminOrders() {
+      document.getElementById("orderCount").innerText = allOrders.length;
+      const container = document.getElementById("adminOrderList");
+      container.innerHTML = "";
+      if (allOrders.length === 0) {
+        container.innerHTML = "<p style='color:#9e9e9e; font-size:0.85rem;'>No orders yet.</p>";
+        return;
+      }
+      allOrders.forEach((o) => {
+        const div = document.createElement("div");
+        div.className = "order-card";
+        div.innerHTML = `
+          <div><strong>Product:</strong> ${o.productName} (₹${o.productPrice})</div>
+          <div><strong>Name:</strong> ${o.customerName}</div>
+          <div><strong>Phone:</strong> <a href="tel:${o.phone}" style="color:#00c853;">${o.phone}</a></div>
+          <div><strong>Address:</strong> ${o.address} - ${o.pincode}</div>
+          <div style="color:#9e9e9e; font-size:0.78rem; margin-top:4px;">${o.date || ""}</div>
+          <div style="margin-top:8px;">
+            <button class="btn-danger" onclick="deleteOrder('${o.id}')">Remove Order</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function deleteOrder(id) {
+      if (confirm("ഈ ഓർഡർ ലിസ്റ്റിൽ നിന്ന് മാറ്റണോ?")) {
+        db.ref("orders/" + id).remove();
+      }
+    }
+  </script>
+</body>
+</html>
