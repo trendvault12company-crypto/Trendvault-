@@ -17,12 +17,12 @@
       --border-accent: rgba(37, 99, 235, 0.45);
       --accent: #2563eb;
       --accent-2: #e11d48;
-      --accent-glow: rgba(37, 99, 235, 0.16);
+      --accent-glow: rgba(37, 99, 235, 0.18);
       --text-main: #0f172a;
       --text-muted: #64748b;
       --success: #059669;
       --danger: #dc2626;
-      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.09);
     }
 
     :root[data-theme="dark"] {
@@ -33,12 +33,12 @@
       --border-accent: rgba(59, 130, 246, 0.5);
       --accent: #3b82f6;
       --accent-2: #f43f5e;
-      --accent-glow: rgba(59, 130, 246, 0.22);
+      --accent-glow: rgba(59, 130, 246, 0.25);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --success: #10b981;
       --danger: #ef4444;
-      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.5);
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.55);
     }
 
     * {
@@ -69,8 +69,8 @@
     .gateway-card {
       background: var(--surface-1);
       border: 1px solid var(--border-subtle);
-      border-radius: 22px;
-      padding: 24px 18px 20px;
+      border-radius: 24px;
+      padding: 26px 20px 22px;
       box-shadow: var(--shadow-card);
       position: relative;
       overflow: hidden;
@@ -82,15 +82,15 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 5px;
-      background: linear-gradient(90deg, var(--accent), #60a5fa, var(--accent));
+      height: 6px;
+      background: linear-gradient(90deg, var(--accent), #60a5fa, var(--accent-2), var(--accent));
     }
 
     .gateway-brand {
       text-align: center;
-      font-size: 1.9rem;
+      font-size: 2.05rem;
       font-weight: 900;
-      letter-spacing: -0.4px;
+      letter-spacing: -0.5px;
       margin-top: 4px;
       margin-bottom: 4px;
     }
@@ -104,6 +104,86 @@
       font-size: 0.84rem;
       color: var(--text-muted);
       margin-bottom: 16px;
+    }
+
+    /* ATTRACTIVE WELCOME UI */
+    .welcome-hero {
+      background: linear-gradient(145deg, var(--surface-2), var(--surface-1));
+      border: 1px solid var(--border-accent);
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .welcome-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: linear-gradient(90deg, var(--accent), #4f46e5);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
+
+    .welcome-hero h1 {
+      font-size: 1.56rem;
+      font-weight: 900;
+      line-height: 1.22;
+      margin-bottom: 6px;
+    }
+
+    .welcome-hero h2 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .welcome-hero p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .welcome-perks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-top: 14px;
+    }
+
+    .welcome-perk-item {
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 8px 5px;
+      font-size: 0.71rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .start-shopping-cta {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(90deg, var(--accent), #4f46e5);
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px var(--accent-glow);
+      transition: transform 0.15s ease;
+    }
+
+    .start-shopping-cta:active {
+      transform: scale(0.98);
     }
 
     .lang-grid {
@@ -470,8 +550,8 @@
     .btn-edit { background: var(--surface-2); color: var(--text-main); border: 1px solid var(--border-subtle); padding: 6px 10px; border-radius: 7px; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
     .btn-danger { background: var(--danger); color: #ffffff; border: none; padding: 6px 10px; border-radius: 7px; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
 
-    .admin-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 14px; }
-    .tab-btn { padding: 8px 3px; background: var(--bg-main); border: 1px solid var(--border-subtle); color: var(--text-muted); border-radius: 8px; font-weight: 700; font-size: 0.72rem; cursor: pointer; }
+    .admin-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 14px; }
+    .tab-btn { padding: 8px 2px; background: var(--bg-main); border: 1px solid var(--border-subtle); color: var(--text-muted); border-radius: 8px; font-weight: 700; font-size: 0.68rem; cursor: pointer; }
     .tab-btn.active { border-color: var(--accent); color: #ffffff; background: var(--accent); }
 
     .photo-preview-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 8px; }
@@ -494,8 +574,33 @@
 </head>
 <body>
 
-  <!-- SELECT LANGUAGE SCREEN (NO LOGIN PAGE) -->
-  <div id="languagePage" class="gateway-screen">
+  <!-- STEP 1: ATTRACTIVE WELCOME SCREEN -->
+  <div id="welcomePage" class="gateway-screen">
+    <div class="gateway-card">
+      <div class="gateway-brand">Trend<span>Vault</span></div>
+      <div class="gateway-sub" id="welcomeSubDisplay">Trending Store • Cash on Delivery</div>
+
+      <div class="welcome-hero">
+        <div class="welcome-badge" id="welcomeBadgeDisplay">Welcome Offer</div>
+        <h1 id="welcomeTitleDisplay">Welcome to TrendVault</h1>
+        <h2 id="welcomeSubTitleDisplay">Trending Deals Everyday</h2>
+        <p id="welcomeDescDisplay">Explore handpicked products and track your orders easily with Cash on Delivery.</p>
+
+        <div class="welcome-perks">
+          <div class="welcome-perk-item">✓ COD Ready</div>
+          <div class="welcome-perk-item">🌐 23 Languages</div>
+          <div class="welcome-perk-item">⚡ Live Track</div>
+        </div>
+      </div>
+
+      <button type="button" class="start-shopping-cta" id="startShoppingBtn" onclick="openLanguageFromWelcome()">
+        Start Shopping →
+      </button>
+    </div>
+  </div>
+
+  <!-- STEP 2: SELECT LANGUAGE SCREEN -->
+  <div id="languagePage" class="gateway-screen" style="display:none;">
     <div class="gateway-card">
       <div class="gateway-brand">Trend<span>Vault</span></div>
       <div class="gateway-sub">Select Language • All 22 Indian Languages + English</div>
@@ -505,10 +610,13 @@
       <button type="button" class="btn-primary" id="langContinueBtn" onclick="confirmLanguageAndOpenHome()">
         Continue to Home Page →
       </button>
+      <button type="button" class="btn-secondary" onclick="backToWelcomePage()">
+        ← Back
+      </button>
     </div>
   </div>
 
-  <!-- MAIN HOME PAGE -->
+  <!-- STEP 3: MAIN HOME PAGE -->
   <div id="mainStoreApp" style="display:none;">
     <header>
       <div class="logo" id="storeLogo">Trend<span>Vault</span></div>
@@ -672,14 +780,14 @@
       <div class="chat-messages" id="tvAiChatBox"></div>
 
       <div class="ai-quick-chips">
-        <button type="button" class="ai-chip" onclick="askTvAi('Cash on Delivery')">Cash on Delivery</button>
-        <button type="button" class="ai-chip" onclick="askTvAi('Track to Order')">Track to Order</button>
-        <button type="button" class="ai-chip" onclick="askTvAi('Support Team AI')">Support Team AI</button>
+        <button type="button" class="ai-chip" id="aiChipCod" onclick="askTvAi('cod')">Cash on Delivery</button>
+        <button type="button" class="ai-chip" id="aiChipTrack" onclick="askTvAi('track')">Track to Order</button>
+        <button type="button" class="ai-chip" id="aiChipSupport" onclick="askTvAi('support')">Support Team AI</button>
       </div>
 
       <form onsubmit="handleTvAiForm(event)" style="display:flex; gap:6px;">
-        <input type="text" id="tvAiInput" placeholder="Ask TV AI about TrendVault..." style="flex:1; padding:10px; border-radius:9px; border:1px solid var(--border-subtle); background:var(--bg-main); color:var(--text-main); outline:none;">
-        <button type="submit" class="btn-primary" style="width:auto; padding:10px 14px;">Send</button>
+        <input type="text" id="tvAiInput" placeholder="Ask TV AI..." style="flex:1; padding:10px; border-radius:9px; border:1px solid var(--border-subtle); background:var(--bg-main); color:var(--text-main); outline:none;">
+        <button type="submit" class="btn-primary" id="aiSendBtn" style="width:auto; padding:10px 14px;">Send</button>
       </form>
     </div>
   </div>
@@ -771,6 +879,7 @@
         <button type="button" class="tab-btn" id="tabManageBtn" onclick="switchAdminTab('manage')">2. Items (<span id="prodCount">0</span>)</button>
         <button type="button" class="tab-btn" id="tabOrdersBtn" onclick="switchAdminTab('orders')">3. Orders (<span id="orderCount">0</span>)</button>
         <button type="button" class="tab-btn" id="tabOfferBtn" onclick="switchAdminTab('offer')">4. Offer</button>
+        <button type="button" class="tab-btn" id="tabWelcomeBtn" onclick="switchAdminTab('welcome')">5. Welcome</button>
       </div>
 
       <div id="adminTabAdd">
@@ -830,6 +939,19 @@
           <button type="submit" class="btn-primary" id="saveOfferBtn">Save Offer Board</button>
         </form>
       </div>
+
+      <!-- TAB 5: EDIT WELCOME SCREEN TEXT & BUTTON TEXT -->
+      <div id="adminTabWelcome" style="display:none;">
+        <form id="welcomeEditForm" onsubmit="saveWelcomeConfig(event)">
+          <div class="form-group"><label>Badge Text</label><input type="text" id="inputWelcomeBadge" placeholder="e.g. Welcome Offer"></div>
+          <div class="form-group"><label>Sub Tagline</label><input type="text" id="inputWelcomeSub" placeholder="e.g. Trending Store • Cash on Delivery"></div>
+          <div class="form-group"><label>Main Heading</label><input type="text" id="inputWelcomeTitle" placeholder="e.g. Welcome to TrendVault"></div>
+          <div class="form-group"><label>Sub Heading</label><input type="text" id="inputWelcomeSubTitle" placeholder="e.g. Trending Deals Everyday"></div>
+          <div class="form-group"><label>Description Text</label><textarea id="inputWelcomeDesc" rows="2" placeholder="Write welcome description..."></textarea></div>
+          <div class="form-group"><label>Button Text</label><input type="text" id="inputStartShoppingBtn" placeholder="e.g. Start Shopping →"></div>
+          <button type="submit" class="btn-primary" id="saveWelcomeBtn">Save Welcome Texts</button>
+        </form>
+      </div>
     </div>
   </div>
 
@@ -848,7 +970,6 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
 
-    // All 22 Scheduled Indian Languages + English
     const LANGUAGE_OPTIONS = [
       { code: "EN", label: "English", region: "All 28 States / India" },
       { code: "ML", label: "മലയാളം (Malayalam)", region: "Kerala • Lakshadweep" },
@@ -886,7 +1007,13 @@
         colorLbl: "Selected Color:", sizeLbl: "Select Size",
         delivLbl: "Delivery", payLbl: "Payment", storeLbl: "Store",
         qualLbl: "✓ Quality Checked", orderBtn: "order to your information",
-        contHome: "Continue to Home Page →"
+        contHome: "Continue to Home Page →",
+        aiWelcome: "Hi! Welcome to TrendVault TV AI. Ask me about Cash on Delivery, Track Order, or Support.",
+        aiCodMsg: "All orders on TrendVault support <strong>Only Cash on Delivery (COD)</strong>. Pay when you receive your item.",
+        aiTrackMsg: "Go to the <strong>3. Order</strong> tab and enter your Phone Number or Order ID to track your order.",
+        aiSupportMsg: "TrendVault Support Team is here to help. Contact: <strong>trendvault12company@gmail.com</strong>",
+        aiDefaultMsg: "TrendVault currently has <strong>{count}</strong> products. Support: <strong>trendvault12company@gmail.com</strong>",
+        aiPh: "Ask TV AI...", aiSend: "Send"
       },
       ML: {
         catProd: "1. പ്രോഡക്റ്റ്", catOffer: "2. ഓഫർ ബോർഡ്", catOrder: "3. ഓർഡർ",
@@ -898,7 +1025,13 @@
         colorLbl: "തിരഞ്ഞെടുത്ത കളർ:", sizeLbl: "സൈസ് തിരഞ്ഞെടുക്കുക",
         delivLbl: "ഡെലിവറി", payLbl: "പേയ്‌മെന്റ്", storeLbl: "സ്റ്റോർ",
         qualLbl: "✓ ക്വാളിറ്റി ഉറപ്പുള്ളത്", orderBtn: "order to your information",
-        contHome: "ഹോം പേജിലേക്ക് പോകുക →"
+        contHome: "ഹോം പേജിലേക്ക് പോകുക →",
+        aiWelcome: "നമസ്കാരം! TrendVault TV AI-യിലേക്ക് സ്വാഗതം. Cash on Delivery, ഓർഡർ ട്രാക്കിംഗ്, സപ്പോർട്ട് എന്നിവയെക്കുറിച്ച് ചോദിക്കാം.",
+        aiCodMsg: "TrendVault-ൽ എല്ലാ ഓർഡറുകൾക്കും <strong>Only Cash on Delivery (COD)</strong> സൗകര്യമുണ്ട്. സാധനം കയ്യിൽ കിട്ടുമ്പോൾ പണം നൽകിയാൽ മതി.",
+        aiTrackMsg: "ഓർഡർ ട്രാക്ക് ചെയ്യാൻ <strong>3. ഓർഡർ</strong> ടാബിൽ പോയി Phone Number അല്ലെങ്കിൽ Order ID നൽകുക.",
+        aiSupportMsg: "TrendVault Support Team സഹായത്തിനായി ഒപ്പമുണ്ട്. ബന്ധപ്പെടേണ്ട ഇമെയിൽ: <strong>trendvault12company@gmail.com</strong>",
+        aiDefaultMsg: "TrendVault-ൽ നിലവിൽ <strong>{count}</strong> പ്രോഡക്റ്റുകൾ ലഭ്യമാണ്. സഹായത്തിന്: <strong>trendvault12company@gmail.com</strong>",
+        aiPh: "TV AI-യോട് ചോദിക്കൂ...", aiSend: "അയക്കുക"
       },
       TA: {
         catProd: "1. பொருட்கள்", catOffer: "2. சலுகை பலகை", catOrder: "3. ஆர்டர்",
@@ -910,7 +1043,13 @@
         colorLbl: "தேர்ந்தெடுத்த நிறம்:", sizeLbl: "அளவைத் தேர்ந்தெடுக்கவும்",
         delivLbl: "டெலிவரி", payLbl: "பணம் செலுத்தும் முறை", storeLbl: "கடை",
         qualLbl: "✓ தரம் உறுதிசெய்யப்பட்டது", orderBtn: "order to your information",
-        contHome: "முகப்புப் பக்கத்திற்குச் செல்லவும் →"
+        contHome: "முகப்புப் பக்கத்திற்குச் செல்லவும் →",
+        aiWelcome: "வணக்கம்! TrendVault TV AI-க்கு வரவேற்கிறோம். Cash on Delivery, ஆர்டர் கண்காணிப்பு, உதவி குறித்து கேளுங்கள்.",
+        aiCodMsg: "TrendVault-ல் அனைத்து ஆர்டர்களுக்கும் <strong>Only Cash on Delivery (COD)</strong> வசதி உள்ளது.",
+        aiTrackMsg: "ஆர்டரைக் கண்காணிக்க <strong>3. ஆர்டர்</strong> தாவலில் Phone Number அல்லது Order ID உள்ளிடவும்.",
+        aiSupportMsg: "TrendVault Support Team உதவ தயாராக உள்ளது: <strong>trendvault12company@gmail.com</strong>",
+        aiDefaultMsg: "TrendVault-ல் தற்போது <strong>{count}</strong> பொருட்கள் உள்ளன. உதவி: <strong>trendvault12company@gmail.com</strong>",
+        aiPh: "TV AI-யிடம் கேளுங்கள்...", aiSend: "அனுப்பு"
       },
       HI: {
         catProd: "1. उत्पाद", catOffer: "2. ऑफर बोर्ड", catOrder: "3. ऑर्डर",
@@ -922,7 +1061,13 @@
         colorLbl: "चुना गया रंग:", sizeLbl: "साइज़ चुनें",
         delivLbl: "डिलीवरी", payLbl: "भुगतान", storeLbl: "स्टोर",
         qualLbl: "✓ गुणवत्ता जांच", orderBtn: "order to your information",
-        contHome: "होम पेज पर जाएं →"
+        contHome: "होम पेज पर जाएं →",
+        aiWelcome: "नमस्ते! TrendVault TV AI में आपका स्वागत है। Cash on Delivery, ऑर्डर ट्रैक या सपोर्ट के बारे में पूछें।",
+        aiCodMsg: "TrendVault पर सभी ऑर्डर के लिए <strong>Only Cash on Delivery (COD)</strong> उपलब्ध है।",
+        aiTrackMsg: "ऑर्डर ट्रैक करने के लिए <strong>3. ऑर्डर</strong> टैब में Phone Number या Order ID डालें।",
+        aiSupportMsg: "TrendVault Support Team सहायता के लिए उपलब्ध है: <strong>trendvault12company@gmail.com</strong>",
+        aiDefaultMsg: "TrendVault में अभी <strong>{count}</strong> उत्पाद उपलब्ध हैं। संपर्क करें: <strong>trendvault12company@gmail.com</strong>",
+        aiPh: "TV AI से पूछें...", aiSend: "भेजें"
       },
       TE: {
         catProd: "1. ఉత్పత్తులు", catOffer: "2. ఆఫర్ బోర్డ్", catOrder: "3. ఆర్డర్",
@@ -934,7 +1079,13 @@
         colorLbl: "ఎంచుకున్న రంగు:", sizeLbl: "సైజు ఎంచుకోండి",
         delivLbl: "డెలివరీ", payLbl: "చెల్లింపు", storeLbl: "స్టోర్",
         qualLbl: "✓ నాణ్యత తనిఖీ", orderBtn: "order to your information",
-        contHome: "హోమ్ పేజీకి వెళ్లండి →"
+        contHome: "హోమ్ పేజీకి వెళ్లండి →",
+        aiWelcome: "నమస్కారం! TrendVault TV AI కి స్వాగతం. Cash on Delivery, ఆర్డర్ ట్రాకింగ్, సపోర్ట్ గురించి అడగండి.",
+        aiCodMsg: "TrendVault లోని అన్ని ఆర్డర్లకు <strong>Only Cash on Delivery (COD)</strong> అందుబాటులో ఉంది.",
+        aiTrackMsg: "ఆర్డర్ ట్రాక్ చేయడానికి <strong>3. ఆర్డర్</strong> ట్యాబ్‌లో Phone Number లేదా Order ID నమోదు చేయండి.",
+        aiSupportMsg: "TrendVault Support Team సహాయానికి సిద్ధంగా ఉంది: <strong>trendvault12company@gmail.com</strong>",
+        aiDefaultMsg: "TrendVault లో ప్రస్తుతం <strong>{count}</strong> ఉత్పత్తులు ఉన్నాయి. సంప్రదించండి: <strong>trendvault12company@gmail.com</strong>",
+        aiPh: "TV AI ని అడగండి...", aiSend: "పంపు"
       },
       KN: {
         catProd: "1. ಉತ್ಪನ್ನಗಳು", catOffer: "2. ಆಫರ್ ಬೋರ್ಡ್", catOrder: "3. ಆರ್ಡರ್",
@@ -946,96 +1097,23 @@
         colorLbl: "ಆಯ್ಕೆ ಮಾಡಿದ ಬಣ್ಣ:", sizeLbl: "ಗಾತ್ರ ಆಯ್ಕೆಮಾಡಿ",
         delivLbl: "ಡೆಲಿವರಿ", payLbl: "ಪಾವತಿ", storeLbl: "ಸ್ಟೋರ್",
         qualLbl: "✓ ಗುಣಮಟ್ಟ ಖಚಿತ", orderBtn: "order to your information",
-        contHome: "ಮುಖಪುಟಕ್ಕೆ ಹೋಗಿ →"
-      },
-      BN: {
-        catProd: "1. পণ্য", catOffer: "2. অফার বোর্ড", catOrder: "3. অর্ডার",
-        searchPh: "পণ্য খুঁজুন...", prodTitle: "পণ্য", offerTitle: "অফার পণ্য",
-        cod: "ক্যাশ অন ডেলিভারি", onlyCod: "শুধুমাত্র ক্যাশ অন ডেলিভারি",
-        trackHead: "আপনার অর্ডার ট্র্যাক করুন", trackSub: "Phone Number বা Order ID দিন:",
-        trackPh: "Phone বা Order ID...", trackBtn: "ট্র্যাক",
-        back: "← ফিরে যান", photoTab: "1. ছবি", videoTab: "2. ভিডিও",
-        colorLbl: "নির্বাচিত রঙ:", sizeLbl: "সাইজ নির্বাচন করুন",
-        delivLbl: "ডেলিভারি", payLbl: "পেমেন্ট", storeLbl: "স্টোর",
-        qualLbl: "✓ গুণমান নিশ্চিত", orderBtn: "order to your information",
-        contHome: "হোম পেজে যান →"
-      },
-      MR: {
-        catProd: "1. उत्पादने", catOffer: "2. ऑफर बोर्ड", catOrder: "3. ऑर्डर",
-        searchPh: "उत्पादने शोधा...", prodTitle: "उत्पादने", offerTitle: "ऑफर उत्पादने",
-        cod: "कॅश ऑन डिलिव्हरी", onlyCod: "फक्त कॅश ऑन डिलिव्हरी",
-        trackHead: "तुमचा ऑर्डर ट्रॅक करा", trackSub: "Phone Number किंवा Order ID प्रविष्ट करा:",
-        trackPh: "Phone किंवा Order ID...", trackBtn: "ट्रॅक",
-        back: "← मागे", photoTab: "1. फोटो", videoTab: "2. व्हिडिओ",
-        colorLbl: "निवडलेला रंग:", sizeLbl: "साइज निवडा",
-        delivLbl: "डिलिव्हरी", payLbl: "पेमेंट", storeLbl: "स्टोअर",
-        qualLbl: "✓ गुणवत्ता तपासणी", orderBtn: "order to your information",
-        contHome: "होम पेजवर जा →"
-      },
-      GU: {
-        catProd: "1. ઉત્પાદનો", catOffer: "2. ઑફર બોર્ડ", catOrder: "3. ઑર્ડર",
-        searchPh: "ઉત્પાદનો શોધો...", prodTitle: "ઉત્પાદનો", offerTitle: "ઑફર ઉત્પાદનો",
-        cod: "કૅશ ઑન ડિલિવરી", onlyCod: "માત્ર કૅશ ઑન ડિલિવરી",
-        trackHead: "તમારો ઑર્ડર ટ્રૅક કરો", trackSub: "Phone Number અથવા Order ID દાખલ કરો:",
-        trackPh: "Phone અથવા Order ID...", trackBtn: "ટ્રૅક",
-        back: "← પાછા જાઓ", photoTab: "1. ફોટો", videoTab: "2. વીડિયો",
-        colorLbl: "પસંદ કરેલ રંગ:", sizeLbl: "સાઇઝ પસંદ કરો",
-        delivLbl: "ડિલિવરી", payLbl: "ચુકવણી", storeLbl: "સ્ટોર",
-        qualLbl: "✓ ગુણવત્તા ચકાસણી", orderBtn: "order to your information",
-        contHome: "હોમ પેજ પર જાઓ →"
-      },
-      PA: {
-        catProd: "1. ਉਤਪਾਦ", catOffer: "2. ਆਫ਼ਰ ਬੋਰਡ", catOrder: "3. ਆਰਡਰ",
-        searchPh: "ਉਤਪਾਦ ਲੱਭੋ...", prodTitle: "ਉਤਪਾਦ", offerTitle: "ਆਫ਼ਰ ਉਤਪਾਦ",
-        cod: "ਕੈਸ਼ ਆਨ ਡਿਲੀਵਰੀ", onlyCod: "ਸਿਰਫ਼ ਕੈਸ਼ ਆਨ ਡਿਲੀਵਰੀ",
-        trackHead: "ਆਪਣਾ ਆਰਡਰ ਟਰੈਕ ਕਰੋ", trackSub: "Phone Number ਜਾਂ Order ID ਭਰੋ:",
-        trackPh: "Phone ਜਾਂ Order ID...", trackBtn: "ਟਰੈਕ",
-        back: "← ਪਿੱਛੇ", photoTab: "1. ਫ਼ੋਟੋ", videoTab: "2. ਵੀਡੀਓ",
-        colorLbl: "ਚੁਣਿਆ ਰੰਗ:", sizeLbl: "ਸਾਈਜ਼ ਚੁਣੋ",
-        delivLbl: "ਡਿਲੀਵਰੀ", payLbl: "ਭੁਗਤਾਨ", storeLbl: "ਸਟੋਰ",
-        qualLbl: "✓ ਗੁਣਵੱਤਾ ਜਾਂਚ", orderBtn: "order to your information",
-        contHome: "ਹੋਮ ਪੇਜ 'ਤੇ ਜਾਓ →"
-      },
-      OR: {
-        catProd: "1. ଉତ୍ପାଦ", catOffer: "2. ଅଫର୍ ବୋର୍ଡ", catOrder: "3. ଅର୍ଡର",
-        searchPh: "ଉତ୍ପାଦ ଖୋଜନ୍ତୁ...", prodTitle: "ଉତ୍ପାଦ", offerTitle: "ଅଫର୍ ଉତ୍ପାଦ",
-        cod: "କ୍ୟାଶ୍ ଅନ୍ ଡେଲିଭରି", onlyCod: "କେବଳ କ୍ୟାଶ୍ ଅନ୍ ଡେଲିଭରି",
-        trackHead: "ଆପଣଙ୍କ ଅର୍ଡର ଟ୍ରାକ୍ କରନ୍ତୁ", trackSub: "Phone Number କିମ୍ବା Order ID ଦିଅନ୍ତୁ:",
-        trackPh: "Phone କିମ୍ବା Order ID...", trackBtn: "ଟ୍ରାକ୍",
-        back: "← ପଛକୁ", photoTab: "1. ଫଟୋ", videoTab: "2. ଭିଡିଓ",
-        colorLbl: "ବଛାଯାଇଥିବା ରଙ୍ଗ:", sizeLbl: "ସାଇଜ୍ ବାଛନ୍ତୁ",
-        delivLbl: "ଡେଲିଭରି", payLbl: "ପେମେଣ୍ଟ", storeLbl: "ଷ୍ଟୋର",
-        qualLbl: "✓ ଗୁଣବତ୍ତା ଯାଞ୍ଚ", orderBtn: "order to your information",
-        contHome: "ହୋମ୍ ପେଜ୍ କୁ ଯାଆନ୍ତୁ →"
-      },
-      AS: {
-        catProd: "1. সামগ্ৰী", catOffer: "2. অফাৰ ব'ৰ্ড", catOrder: "3. অৰ্ডাৰ",
-        searchPh: "সামগ্ৰী বিচাৰক...", prodTitle: "সামগ্ৰী", offerTitle: "অফাৰ সামগ্ৰী",
-        cod: "কেশ অন ডেলিভাৰী", onlyCod: "কেৱল কেশ অন ডেলিভাৰী",
-        trackHead: "আপোনাৰ অৰ্ডাৰ ট্ৰেক কৰক", trackSub: "Phone Number বা Order ID দিয়ক:",
-        trackPh: "Phone বা Order ID...", trackBtn: "ট্ৰেক",
-        back: "← পিছলৈ", photoTab: "1. ফটো", videoTab: "2. ভিডিঅ'",
-        colorLbl: "নিৰ্বাচিত ৰং:", sizeLbl: "চাইজ বাছনি কৰক",
-        delivLbl: "ডেলিভাৰী", payLbl: "পৰিশোধ", storeLbl: "ষ্ট'ৰ",
-        qualLbl: "✓ গুণগত মান নিশ্চিত", orderBtn: "order to your information",
-        contHome: "হোম পেজলৈ যাওক →"
-      },
-      UR: {
-        catProd: "1. مصنوعات", catOffer: "2. آفر بورڈ", catOrder: "3. آرڈر",
-        searchPh: "مصنوعات تلاش کریں...", prodTitle: "مصنوعات", offerTitle: "آفر مصنوعات",
-        cod: "کیش آن ڈیلیوری", onlyCod: "صرف کیش آن ڈیلیوری",
-        trackHead: "اپنا آرڈر ٹریک کریں", trackSub: "Phone Number یا Order ID درج کریں:",
-        trackPh: "Phone یا Order ID...", trackBtn: "ٹریک",
-        back: "← واپس", photoTab: "1. تصویر", videoTab: "2. ویڈیو",
-        colorLbl: "منتخب رنگ:", sizeLbl: "سائز منتخب کریں",
-        delivLbl: "ڈیلیوری", payLbl: "ادائیگی", storeLbl: "اسٹور",
-        qualLbl: "✓ معیار کی جانچ", orderBtn: "order to your information",
-        contHome: "ہوم پیج پر جائیں →"
+        contHome: "ಮುಖಪುಟಕ್ಕೆ ಹೋಗಿ →",
+        aiWelcome: "ನಮಸ್ಕಾರ! TrendVault TV AI ಗೆ ಸ್ವಾಗತ. Cash on Delivery, ಆರ್ಡರ್ ಟ್ರ್ಯಾಕಿಂಗ್, ಸಹಾಯದ ಬಗ್ಗೆ ಕೇಳಿ.",
+        aiCodMsg: "TrendVault ನಲ್ಲಿ ಎಲ್ಲಾ ಆರ್ಡರ್‌ಗಳಿಗೆ <strong>Only Cash on Delivery (COD)</strong> ಲಭ್ಯವಿದೆ.",
+        aiTrackMsg: "ಆರ್ಡರ್ ಟ್ರ್ಯಾಕ್ ಮಾಡಲು <strong>3. ಆರ್ಡರ್</strong> ಟ್ಯಾಬ್‌ನಲ್ಲಿ Phone Number ಅಥವಾ Order ID ನಮೂದಿಸಿ.",
+        aiSupportMsg: "TrendVault Support Team ಸಹಾಯಕ್ಕೆ ಸಿದ್ಧವಾಗಿದೆ: <strong>trendvault12company@gmail.com</strong>",
+        aiDefaultMsg: "TrendVault ನಲ್ಲಿ ಪ್ರಸ್ತುತ <strong>{count}</strong> ಉತ್ಪನ್ನಗಳಿವೆ. ಸಂಪರ್ಕಿಸಿ: <strong>trendvault12company@gmail.com</strong>",
+        aiPh: "TV AI ಕೇಳಿ...", aiSend: "ಕಳುಹಿಸಿ"
       }
     };
 
     function getUiDict() {
-      return UI_STRINGS[selectedLangCode] || UI_STRINGS.EN;
+      const base = UI_STRINGS[selectedLangCode] || UI_STRINGS.EN;
+      return {
+        ...UI_STRINGS.EN,
+        ...base,
+        aiWelcome: base.aiWelcome || `Hi! Welcome to TrendVault TV AI [${selectedLangCode}]. Ask about Cash on Delivery, Track Order, or Support.`
+      };
     }
 
     const ORDER_STEPS = ["Order Confirmed", "Processing", "Packed", "Shipped", "Out for Delivery", "Delivered"];
@@ -1054,10 +1132,23 @@
     let previewProductObj = null;
     let expandedOrderId = null;
 
+    function openLanguageFromWelcome() {
+      document.getElementById("welcomePage").style.display = "none";
+      document.getElementById("mainStoreApp").style.display = "none";
+      document.getElementById("languagePage").style.display = "flex";
+      initLanguageGrid();
+    }
+
+    function backToWelcomePage() {
+      document.getElementById("languagePage").style.display = "none";
+      document.getElementById("mainStoreApp").style.display = "none";
+      document.getElementById("welcomePage").style.display = "flex";
+    }
+
     function applySelectedLanguageToStore() {
       const d = getUiDict();
       document.getElementById("activeLangBadge").innerText = `🌐 ${selectedLangCode}`;
-      document.getElementById("aiLangLabel").innerText = `Language: ${selectedLangCode}`;
+      document.getElementById("aiLangLabel").innerText = `TV AI • ${selectedLangCode}`;
       document.getElementById("langContinueBtn").innerText = d.contHome;
 
       document.getElementById("catBtnProduct").innerText = d.catProd;
@@ -1086,6 +1177,20 @@
       document.getElementById("prevPerkQuality").innerText = d.qualLbl;
       document.getElementById("prevOrderBtnText").innerText = d.orderBtn;
 
+      // Update TV AI labels & chips in selected language
+      document.getElementById("aiChipCod").innerText = d.cod;
+      document.getElementById("aiChipTrack").innerText = d.catOrder;
+      document.getElementById("aiChipSupport").innerText = "Support AI";
+      document.getElementById("tvAiInput").placeholder = d.aiPh;
+      document.getElementById("aiSendBtn").innerText = d.aiSend;
+
+      // Refresh TV AI welcome bubble if open/initialized
+      const chatBox = document.getElementById("tvAiChatBox");
+      if (chatBox && chatBox.innerHTML.trim() !== "") {
+        chatBox.innerHTML = "";
+        appendChatBubble("bot", d.aiWelcome);
+      }
+
       filterProducts();
     }
 
@@ -1109,6 +1214,7 @@
 
     function confirmLanguageAndOpenHome() {
       applySelectedLanguageToStore();
+      document.getElementById("welcomePage").style.display = "none";
       document.getElementById("languagePage").style.display = "none";
       document.getElementById("mainStoreApp").style.display = "block";
       document.getElementById("userSessionFooter").innerText = `Language: ${selectedLangCode}`;
@@ -1162,9 +1268,10 @@
     }
 
     function openTvAiModal() {
+      const d = getUiDict();
       const box = document.getElementById("tvAiChatBox");
       if (box.innerHTML.trim() === "") {
-        appendChatBubble("bot", `Hi! Welcome to TrendVault (TV AI) [${selectedLangCode}]. Ask me about Cash on Delivery, Track to Order, or Support!`);
+        appendChatBubble("bot", d.aiWelcome);
       }
       document.getElementById("tvAiModal").style.display = "block";
     }
@@ -1188,20 +1295,21 @@
     }
 
     function askTvAi(query) {
+      const d = getUiDict();
       appendChatBubble("user", query);
       const q = query.toLowerCase();
       let reply = "";
 
-      if (q.includes("cod") || q.includes("cash on delivery") || q.includes("payment")) {
-        reply = "TrendVault-ൽ എല്ലാ ഓർഡറുകൾക്കും <strong>Only Cash on Delivery (COD)</strong> സൗകര്യം ലഭ്യമാണ്. പ്രോഡക്റ്റ് കയ്യിൽ കിട്ടുമ്പോൾ പണം നൽകിയാൽ മതി.";
-      } else if (q.includes("track") || q.includes("order")) {
-        reply = "ഓർഡർ ട്രാക്ക് ചെയ്യാൻ ഹോം പേജിലെ <strong>3. Order</strong> ടാബിൽ പോയി Phone Number അല്ലെങ്കിൽ Order ID നൽകുക.";
-      } else if (q.includes("support") || q.includes("problem") || q.includes("help") || q.includes("issue")) {
-        reply = "TrendVault Support Team സഹായത്തിനായി ഒപ്പമുണ്ട്. എന്തെങ്കിലും പ്രശ്നമുണ്ടെങ്കിൽ മെയിൽ അയക്കുക: <strong>trendvault12company@gmail.com</strong>";
+      if (q === "cod" || q.includes("cod") || q.includes("cash") || q.includes("delivery") || q.includes("payment")) {
+        reply = d.aiCodMsg;
+      } else if (q === "track" || q.includes("track") || q.includes("order")) {
+        reply = d.aiTrackMsg;
+      } else if (q === "support" || q.includes("support") || q.includes("help") || q.includes("problem")) {
+        reply = d.aiSupportMsg;
       } else {
-        reply = `TrendVault-ൽ നിലവിൽ <strong>${allProducts.length}</strong> പ്രോഡക്റ്റുകൾ ലഭ്യമാണ്. കൂടുതൽ സഹായത്തിന് <strong>trendvault12company@gmail.com</strong> എന്ന ഇമെയിലിൽ ബന്ധപ്പെടാം.`;
+        reply = d.aiDefaultMsg.replace("{count}", allProducts.length);
       }
-      setTimeout(() => appendChatBubble("bot", reply), 250);
+      setTimeout(() => appendChatBubble("bot", reply), 220);
     }
 
     function switchAdminTab(tab) {
@@ -1209,17 +1317,46 @@
       document.getElementById("adminTabManage").style.display = tab === "manage" ? "block" : "none";
       document.getElementById("adminTabOrders").style.display = tab === "orders" ? "block" : "none";
       document.getElementById("adminTabOffer").style.display = tab === "offer" ? "block" : "none";
+      document.getElementById("adminTabWelcome").style.display = tab === "welcome" ? "block" : "none";
 
       document.getElementById("tabAddBtn").classList.toggle("active", tab === "add");
       document.getElementById("tabManageBtn").classList.toggle("active", tab === "manage");
       document.getElementById("tabOrdersBtn").classList.toggle("active", tab === "orders");
       document.getElementById("tabOfferBtn").classList.toggle("active", tab === "offer");
+      document.getElementById("tabWelcomeBtn").classList.toggle("active", tab === "welcome");
     }
 
     function getYouTubeEmbedUrl(url) {
       if (!url) return "";
       const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
       return match && match[1] ? `https://www.youtube.com/embed/${match[1]}` : "";
+    }
+
+    db.ref("welcomeConfig").on("value", (snapshot) => {
+      const w = snapshot.val();
+      if (!w) return;
+      if (w.badge) { document.getElementById("welcomeBadgeDisplay").innerText = w.badge; document.getElementById("inputWelcomeBadge").value = w.badge; }
+      if (w.sub) { document.getElementById("welcomeSubDisplay").innerText = w.sub; document.getElementById("inputWelcomeSub").value = w.sub; }
+      if (w.title) { document.getElementById("welcomeTitleDisplay").innerText = w.title; document.getElementById("inputWelcomeTitle").value = w.title; }
+      if (w.subTitle) { document.getElementById("welcomeSubTitleDisplay").innerText = w.subTitle; document.getElementById("inputWelcomeSubTitle").value = w.subTitle; }
+      if (w.desc) { document.getElementById("welcomeDescDisplay").innerText = w.desc; document.getElementById("inputWelcomeDesc").value = w.desc; }
+      if (w.btnText) { document.getElementById("startShoppingBtn").innerText = w.btnText; document.getElementById("inputStartShoppingBtn").value = w.btnText; }
+    });
+
+    function saveWelcomeConfig(e) {
+      e.preventDefault();
+      const btn = document.getElementById("saveWelcomeBtn");
+      btn.disabled = true; btn.innerText = "Saving...";
+      db.ref("welcomeConfig").set({
+        badge: document.getElementById("inputWelcomeBadge").value.trim() || "Welcome Offer",
+        sub: document.getElementById("inputWelcomeSub").value.trim() || "Trending Store • Cash on Delivery",
+        title: document.getElementById("inputWelcomeTitle").value.trim() || "Welcome to TrendVault",
+        subTitle: document.getElementById("inputWelcomeSubTitle").value.trim() || "Trending Deals Everyday",
+        desc: document.getElementById("inputWelcomeDesc").value.trim() || "Explore handpicked products and track your orders easily with Cash on Delivery.",
+        btnText: document.getElementById("inputStartShoppingBtn").value.trim() || "Start Shopping →"
+      }).then(() => {
+        alert("Welcome screen texts updated!"); btn.disabled = false; btn.innerText = "Save Welcome Texts";
+      }).catch((err) => { alert("Error: " + err.message); btn.disabled = false; btn.innerText = "Save Welcome Texts"; });
     }
 
     db.ref("offerBoard").on("value", (snapshot) => {
@@ -1754,7 +1891,6 @@
 
     function deleteOrder(id) { if (confirm("ഈ ഓർഡർ ഡിലീറ്റ് ചെയ്യണോ?")) db.ref("orders/" + id).remove(); }
 
-    initLanguageGrid();
     applySelectedLanguageToStore();
   </script>
 </body>
