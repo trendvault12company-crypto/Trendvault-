@@ -467,7 +467,7 @@
       box-shadow: 0 14px 34px var(--btn-shadow);
     }
 
-    /* Launch Lock Timer Notice Box */
+    /* Launch Lock Notice Box */
     .launch-lock-box {
       display: none;
       margin-top: 22px;
@@ -493,31 +493,11 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .launch-date-badge {
-      display: inline-block;
-      padding: 6px 16px;
-      border-radius: 999px;
-      background: var(--badge-bg);
-      border: 1px solid var(--badge-border);
-      color: var(--badge-text);
-      font-size: 0.85rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      margin-bottom: 10px;
-    }
-
-    .launch-lock-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--hero-text);
-      margin-bottom: 6px;
-      font-variant-numeric: tabular-nums;
-    }
-
     .launch-lock-desc {
-      font-size: 0.9rem;
+      font-size: 0.98rem;
+      font-weight: 600;
       line-height: 1.6;
-      color: var(--hero-sub);
+      color: var(--hero-text);
     }
 
     /* Full-Screen Sub Pages (About & Contact) — No Top Back Button — Uses Phone Back Button */
@@ -698,12 +678,10 @@
           Start Shopping
         </button>
 
-        <!-- Live Countdown Timer Box (Date hidden, Timer shown) -->
+        <!-- Notice Box -->
         <div class="launch-lock-box" id="launchLockBox" role="status" aria-live="polite">
-          <div class="launch-date-badge" id="timerBadge">⏳ Loading timer...</div>
-          <div class="launch-lock-title" id="timerDisplay">00d : 00h : 00m : 00s</div>
           <p class="launch-lock-desc">
-            TrendVault shopping is currently locked. It will automatically unlock when the timer hits zero!
+            We will only open the website once we get 5 lakh orders across our Instagram, YouTube, X, and Facebook accounts.
           </p>
         </div>
       </section>
@@ -818,10 +796,6 @@
   </section>
 
   <script>
-    // Target unlock timestamp (1 Jan 2027 at 10:00 AM) - hidden from UI, shown as live countdown
-    const SHOP_UNLOCK_DATETIME = new Date("2027-01-01T10:00:00").getTime();
-    let countdownInterval = null;
-
     // Theme cycle list: starts on White (light) on page open
     const THEMES = [
       { id: "light",  icon: "☀",  label: "White",  ring: "#cbd5e1", bg: "#ffffff", color: "#0f172a" },
@@ -896,44 +870,10 @@
       }
     });
 
-    function updateCountdownTimer() {
-      const now = Date.now();
-      const diff = SHOP_UNLOCK_DATETIME - now;
-
-      const timerBadge = document.getElementById("timerBadge");
-      const timerDisplay = document.getElementById("timerDisplay");
-
-      if (diff <= 0) {
-        timerBadge.textContent = "🟢 Unlocked Now";
-        timerDisplay.textContent = "00d : 00h : 00m : 00s";
-        if (countdownInterval) clearInterval(countdownInterval);
-        return;
-      }
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / (1000 * 60)) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
-
-      const pad = (n) => String(n).padStart(2, "0");
-
-      timerBadge.textContent = "⏳ Opening Countdown";
-      timerDisplay.textContent = `${pad(days)}d : ${pad(hours)}h : ${pad(minutes)}m : ${pad(seconds)}s`;
-    }
-
     function handleStartShopping() {
-      const now = Date.now();
-      if (now < SHOP_UNLOCK_DATETIME) {
-        const lockBox = document.getElementById("launchLockBox");
-        lockBox.classList.add("open");
-        updateCountdownTimer();
-        if (!countdownInterval) {
-          countdownInterval = setInterval(updateCountdownTimer, 1000);
-        }
-        lockBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        return;
-      }
-      console.log("TrendVault Shopping Unlocked!");
+      const lockBox = document.getElementById("launchLockBox");
+      lockBox.classList.add("open");
+      lockBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
   </script>
 
